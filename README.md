@@ -1,73 +1,94 @@
-# React + TypeScript + Vite
+<div align="center">
+  <img src="public/icons/icon128.png" alt="FloatNote Logo" width="128" />
+  <h1><a href="https://chromewebstore.google.com/detail/floatnote-web-highlighter/lcappiibdembbfpmgoladgcljbllonao?hl=en&authuser=0">FloatNote - Web Highlighter & Minimal Notes</a></h1>
+  <p>A sleek, context-aware floating notebook and web highlighter built for modern browsers.</p>
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+  <p align="center">
+    <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
+    <img src="https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
+    <img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="Tailwind CSS" />
+    <img src="https://img.shields.io/badge/Vite-B73BFE?style=for-the-badge&logo=vite&logoColor=FFD62E" alt="Vite" />
+    <img src="https://img.shields.io/badge/Framer_Motion-0055FF?style=for-the-badge&logo=framer&logoColor=white" alt="Framer Motion" />
+  </p>
+</div>
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Screenshots
 
-## React Compiler
+| Feature Overview | Highlighting in Action |
+|:---:|:---:|
+| <img src="screenshots/276shots_so.png" alt="Sidebar Notes" /> | <img src="screenshots/4shots_so.png" alt="Contextual Highlighting" /> |
+| <img src="screenshots/508shots_so.png" alt="Feature Overview" /> | <img src="screenshots/750shots_so.png" alt="Dark Mode/Design UI" /> |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## Features
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **Floating Sidebar:** Quickly accessible on any web page with the `Ctrl+Shift+X` (`Cmd+Shift+X` on Mac) keyboard shortcut.
+- **Web Highlighter:** Seamlessly highlight text on any webpage and save it directly to your notes.
+- **Context-Aware:** Automatically captures the URL and page context when you make a note.
+- **Minimalist & Sleek UI:** Built with Framer Motion for buttery-smooth animations and Tailwind CSS for a gorgeous, responsive, out-of-the-way design.
+- **Local Storage:** All your notes and highlights are securely and instantly stored locally using Chrome's Storage API.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Tech Stack
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+This project is built using modern web development tools to guarantee performance, scalability, and an excellent developer experience. It demonstrates a solid understanding of modern extension architecture and UI/UX implementation:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- **Frontend Framework:** [React 19](https://react.dev/)
+- **Language:** **TypeScript** for end-to-end type safety and better developer tooling.
+- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/) for a utility-first, highly maintainable design system.
+- **Animations:** [Framer Motion](https://www.framer.com/motion/) powering fluid micro-interactions and transitions.
+- **Icons:** [Lucide React](https://lucide.dev/) for crisp, scalable vectors.
+- **Build Tooling:** [Vite](https://vitejs.dev/) with [@crxjs/vite-plugin](https://crxjs.dev/) providing a lightning-fast HMR (Hot Module Replacement) Chrome Extension developer experience.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Getting Started
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Follow these instructions to get the project up and running on your local machine for development and testing.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) (v18 or higher recommended)
+- npm, yarn, or pnpm
+
+### Installation
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/shubhamshettyy/FloatNote.git
+   cd minimal-notes-chrome-extension
+   ```
+
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+3. **Run the development server:**
+   ```bash
+   npm run dev
+   ```
+   *This will run Vite in development mode and generate a `dist` folder that auto-updates when you modify the code.*
+
+### Loading the Extension in Chrome
+
+1. Open Google Chrome and navigate to `chrome://extensions/`.
+2. Enable **Developer mode** using the toggle in the top right corner.
+3. Click on the **Load unpacked** button.
+4. Select the `dist` folder generated by the build process.
+5. The FloatNote extension is now installed! You can pin it to your toolbar for easy access.
+
+## Keyboard Shortcuts
+
+- **Toggle Sidebar:** `Ctrl + Shift + X` (Windows/Linux) or `Command + Shift + X` (Mac)
+
+## Permissions Used
+
+- `storage`: For securely saving user notes and highlights locally on the device.
+- `activeTab`: To extract page context and enable seamless highlighting on the currently viewed page.
+
+---
+
+<div align="center">
+  <i>If you find this project interesting or useful, please consider giving it a ⭐!</i>
+</div>
