@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "FloatNote - Web Highlighter",
+  "short_name": "FloatNote",
+  "version": "1.0.0",
+  "description": "A sleek, minimal floating notebook and web highlighter.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": { "default_popup": "index.html" },
+  "permissions": ["storage", "activeTab"],
+  "content_scripts": [
+    {
+      "js": ["src/content/index.tsx"],
+      "matches": ["<all_urls>"],
+      "run_at": "document_end"
+    }
+  ],
+  "background": {
+    "service_worker": "src/background/index.ts",
+    "type": "module"
+  },
+  "commands": {
+    "toggle-sidebar": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+X",
+        "mac": "Command+Shift+X"
+      },
+      "description": "Toggle FloatNote Sidebar"
+    }
+  }
+}
